@@ -1,0 +1,46 @@
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="loading" class="loading-overlay">
+  <p>Cargando...</p>
+</div>
+
+<div>
+  <h2>Login</h2>
+  <form (ngSubmit)="login(Formulario)" #Formulario="ngForm">
+    <label>Email</label>
+    <input type="email" name="email" ngModel required email pattern=".*@gmail\.com" />
+
+    <label>Password</label>
+    <input type="password" name="password" ngModel required minlength="6" />
+
+    <button type="submit" [disabled]="!Formulario.form.valid">Login</button>
+   
+  </form>
+
+
+<hr />
+<div *ngIf="errorMessage2" class="error">
+  {{ errorMessage2 }}
+</div>
+
+<div *ngIf="successMessage" class="success">
+  {{ successMessage }}
+</div>
+
+<h2>Register</h2>
+<form (ngSubmit)="register(Formulario2)" #Formulario2="ngForm">
+  <label>Nombre</label>
+  <input type="text" name="nombre" ngModel required minlength="2" />
+
+  <label>Email</label>
+  <input type="email" name="email" ngModel required email pattern=".*@gmail\.com" />
+
+  <label>Password (Mínimo 6 caracteres)</label>
+  <input type="password" name="password" ngModel required minlength="6" />
+
+  <button type="submit" [disabled]="!Formulario2.valid">Registro</button>
+  
+</form>
+</div>

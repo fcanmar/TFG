@@ -1,0 +1,138 @@
+<div *ngIf="loading()" class="loading-overlay">
+  <p>Cargando...</p>
+</div>
+
+<div class="admin-panel">
+  <p *ngIf="mensajeExito()">
+    {{ mensajeExito() }}
+  </p>
+
+  <p *ngIf="mensajeError()">
+    {{ mensajeError() }}
+  </p>
+
+  <h2>Usuarios registrados</h2>
+
+  <table>
+    <tr>
+      <th>Nombre</th>
+      <th>Email</th>
+    </tr>
+
+    <tr *ngFor="let usuario of usuarios()">
+      <td>{{ usuario.nombre }}</td>
+      <td>{{ usuario.email }}</td>
+    </tr>
+  </table>
+
+  <h2>Reservas</h2>
+
+  <table>
+    <tr>
+      <th>Usuario</th>
+      <th>Viaje</th>
+      <th>Estado</th>
+    </tr>
+
+    <tr *ngFor="let reserva of reservas()">
+      <td>{{ reserva.usuario?.nombre }}</td>
+
+      <td>{{ reserva.viaje?.titulo }}</td>
+
+      <td>{{ reserva.estado }}</td>
+    </tr>
+  </table>
+
+  <h2>Crear / Editar viaje</h2>
+
+  <form #formViaje="ngForm">
+    <input type="text" name="titulo" [(ngModel)]="viaje.titulo" placeholder="Título" />
+
+    <input type="text" name="pais" [(ngModel)]="viaje.pais" placeholder="País" />
+
+    <input type="number" name="precio" [(ngModel)]="viaje.precio" placeholder="Precio" />
+
+    <input type="date" name="fecha_inicio" [(ngModel)]="viaje.fecha_inicio" />
+
+    <input type="date" name="fecha_fin" [(ngModel)]="viaje.fecha_fin" />
+
+    <input type="text" name="imagen" [(ngModel)]="viaje.imagen" placeholder="Imagen" />
+
+    <input
+      type="number"
+      name="plazas_disponibles"
+      [(ngModel)]="viaje.plazas_disponibles"
+      placeholder="Plazas disponibles"
+    />
+
+    <textarea name="descripcion" [(ngModel)]="viaje.descripcion" placeholder="Descripción">
+    </textarea>
+  </form>
+
+  <button *ngIf="editandoId === null" (click)="crearViaje()">Crear viaje</button>
+
+  <button *ngIf="editandoId !== null" (click)="guardarEdicion()">Guardar cambios</button>
+
+  <h2>Viajes (Si el viaje tiene reseñas o reservas, no se puede eliminar)</h2>
+
+  <table>
+    <tr>
+      <th>Título</th>
+      <th>País</th>
+      <th>Precio</th>
+      <th>Acciones</th>
+    </tr>
+
+    <tr *ngFor="let viaje of viajes()">
+      <td>{{ viaje.titulo }}</td>
+
+      <td>{{ viaje.pais }}</td>
+
+      <td>{{ viaje.precio }}</td>
+
+      <td>
+        <button (click)="editarViaje(viaje)">Editar</button>
+
+        <button (click)="eliminarViaje(viaje.id)">Eliminar</button>
+      </td>
+    </tr>
+  </table>
+
+  <h2>Solicitudes personalizadas</h2>
+
+  <table>
+    <tr>
+      <th>Usuario</th>
+      <th>Destino</th>
+      <th>Presupuesto</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+
+    <tr *ngFor="let solicitud of solicitudes()">
+      <td>
+        {{ solicitud.usuario?.nombre }}
+      </td>
+
+      <td>
+        {{ solicitud.destino_deseado }}
+      </td>
+
+      <td>
+        {{ solicitud.presupuesto }}
+      </td>
+
+      <td>
+        {{ solicitud.estado }}
+      </td>
+
+      <td>
+        <button (click)="aceptarSolicitud(solicitud.id)">Aceptar</button>
+
+        <button (click)="rechazarSolicitud(solicitud.id)">Rechazar</button>
+
+        <button (click)="eliminarSolicitud(solicitud.id)">Eliminar</button>
+      </td>
+    </tr>
+  </table>
+</div>

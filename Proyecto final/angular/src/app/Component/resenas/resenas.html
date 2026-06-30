@@ -1,0 +1,75 @@
+<div *ngIf="loading()" class="loading-overlay">
+  <p>Cargando reseñas...</p>
+</div>
+
+<div *ngIf="mensajeExito()" class="mensaje-exito">
+  {{ mensajeExito() }}
+</div>
+
+<div *ngIf="mensajeError()" class="mensaje-error">
+  {{ mensajeError() }}
+</div>
+
+<div class="resenas-container">
+  <h2>Mi reseña</h2>
+
+  <div class="mi-resena">
+
+    <div class="mi-resena-info" *ngIf="miResena()?.id && !modoEdicion()">
+      <p class="mi-puntuacion">{{ miResena().puntuacion }} ⭐</p>
+
+      <p class="mi-comentario">
+        {{ miResena().comentario }}
+      </p>
+
+      <div class="acciones-resena">
+        <button class="btn-editar" (click)="editar()">Editar</button>
+
+        <button class="btn-eliminar" (click)="eliminar()">
+          Eliminar
+        </button>
+      </div>
+    </div>
+
+    <form class="form-editar" *ngIf="modoEdicion()" (ngSubmit)="guardarEdicion()">
+      <select
+        class="select-puntuacion"
+        [(ngModel)]="nuevaResena.puntuacion"
+        name="puntuacion"
+        required
+      >
+        <option [ngValue]="1">1 ⭐</option>
+        <option [ngValue]="2">2 ⭐</option>
+        <option [ngValue]="3">3 ⭐</option>
+        <option [ngValue]="4">4 ⭐</option>
+        <option [ngValue]="5">5 ⭐</option>
+      </select>
+
+      <textarea
+        class="textarea-comentario"
+        [(ngModel)]="nuevaResena.comentario"
+        name="comentario"
+      ></textarea>
+
+      <button class="btn-guardar" type="submit">Guardar cambios</button>
+    </form>
+  </div>
+
+  <h2>Todas las reseñas</h2>
+
+  <div *ngIf="resenas().length === 0" class="sin-resenas">No hay reseñas todavía.</div>
+
+  <div class="review-card" *ngFor="let r of resenas()">
+    <strong>
+      {{ r.usuario.nombre }}
+    </strong>
+
+    <div class="stars">
+      {{ '⭐'.repeat(r.puntuacion) }}
+    </div>
+
+    <p>
+      {{ r.comentario }}
+    </p>
+  </div>
+</div>

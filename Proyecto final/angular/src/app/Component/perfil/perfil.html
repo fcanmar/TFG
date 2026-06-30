@@ -1,0 +1,100 @@
+<div class="loading-overlay" *ngIf="loading()">
+  <p>Cargando perfil...</p>
+</div>
+
+<div class="perf">
+
+<div *ngIf="usuario()">
+
+    <h2>{{ usuario()?.nombre }}</h2>
+
+    <p>{{ usuario()?.email }}</p>
+
+</div>
+
+<h3>Mis reservas</h3>
+
+<table *ngIf="reservas().length > 0">
+
+    <thead>
+        <tr>
+            <th>Viaje</th>
+            <th>País</th>
+            <th>Precio</th>
+            <th>Fecha inicio</th>
+            <th>Fecha fin</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let reserva of reservas()">
+
+            <td>{{ reserva.titulo }}</td>
+            <td>{{ reserva.pais }}</td>
+            <td>{{ reserva.precio }} €</td>
+            <td>{{ reserva.fecha_inicio }}</td>
+            <td>{{ reserva.fecha_fin }}</td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<p *ngIf="reservas().length === 0">
+    No tienes reservas activas.
+</p>
+
+<h3>Viaje personalizado</h3>
+
+<form (ngSubmit)="crearSolicitud()">
+
+  <div>
+    <input
+      type="text"
+      [(ngModel)]="destino"
+      name="destino"
+      placeholder="Destino deseado"
+    >
+  </div>
+
+  <div>
+    <label>Presupuesto:</label>
+    <input
+      type="number"
+      [(ngModel)]="presupuesto"
+      name="presupuesto"
+      placeholder="Presupuesto"
+    >
+  </div>
+
+  <div>
+       <label>Fecha estiminada:</label>
+    <input
+      type="date"
+      [(ngModel)]="fechaEstimada"
+      name="fechaEstimada"
+    >
+  </div>
+
+  <div>
+    <textarea
+      [(ngModel)]="descripcion"
+      name="descripcion"
+      placeholder="Describe tu viaje ideal"
+    ></textarea>
+  </div>
+
+  <button type="submit">
+    Enviar solicitud
+  </button>
+
+</form>
+
+<p *ngIf="mensajeExito()">
+  {{ mensajeExito() }}
+</p>
+
+
+</div>

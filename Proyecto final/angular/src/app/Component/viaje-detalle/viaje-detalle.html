@@ -1,0 +1,152 @@
+<!-- LOADING / MENSAJES -->
+<div *ngIf="loading()" class="loading-overlay">
+  <p>Cargando detalles...</p>
+</div>
+
+<div *ngIf="mensajeError()" class="mensaje-error">
+  {{ mensajeError() }}
+</div>
+
+<div *ngIf="mensajeExito()" class="mensaje-exito">
+  {{ mensajeExito() }}
+</div>
+
+<div class="layout">
+  <div class="review-form">
+    <h3>Escribe tu reseña</h3>
+    <p>(Una por usuario)</p>
+
+    <form (ngSubmit)="crearResena()">
+      <select [(ngModel)]="nuevaResena.puntuacion" name="puntuacion" required>
+        <option [ngValue]="0" disabled>Selecciona una puntuación</option>
+        <option [ngValue]="1">1 ⭐</option>
+        <option [ngValue]="2">2 ⭐</option>
+        <option [ngValue]="3">3 ⭐</option>
+        <option [ngValue]="4">4 ⭐</option>
+        <option [ngValue]="5">5 ⭐</option>
+      </select>
+
+      <textarea
+        [(ngModel)]="nuevaResena.comentario"
+        name="comentario"
+        placeholder="Cuéntanos tu experiencia..."
+      ></textarea>
+
+      <button type="submit" [disabled]="nuevaResena.puntuacion === 0">Publicar reseña</button>
+    </form>
+  </div>
+
+  <div *ngIf="viaje() as v" class="detalle-container">
+    <div class="top-bar">
+      <a routerLink="/inicio" class="btn-back">Inicio</a>
+    </div>
+
+    <h2>{{ v.titulo }}</h2>
+
+    <div class="img-container">
+      <img [src]="'/img/' + v.imagen" alt="{{ v.titulo }}" />
+    </div>
+
+    <div class="info">
+      <p>{{ v.descripcion }}</p>
+      <p><strong>País:</strong> {{ v.pais }}</p>
+      <p><strong>Precio:</strong> {{ v.precio }} €</p>
+      <p><strong>Fechas:</strong> {{ v.fecha_inicio }} - {{ v.fecha_fin }}</p>
+      <p><strong>Plazas disponibles:</strong> {{ v.plazas_disponibles }}</p>
+    </div>
+
+    <div class="acciones">
+      <p>
+        Descarga el plan:
+        <a href="pdf/planning-viaje-itinerario.pdf" download class="btn-pdf"> itinerario en PDF </a>
+      </p>
+
+      <div *ngIf="estadoReservaCargado()">
+        <button
+          *ngIf="estadoReserva() !== 'confirmada'"
+          class="btn-reservar"
+          [disabled]="v.plazas_disponibles === 0"
+          (click)="mostrarFormulario.set(true)"
+        >
+          Reservar viaje
+        </button>
+
+        <button
+          *ngIf="estadoReserva() === 'confirmada'"
+          class="btn-reservar"
+          (click)="cancelarReserva()"
+        >
+          Cancelar reserva
+        </button>
+      </div>
+
+      <div *ngIf="mensajeReservaExito()" class="mensaje-exito">
+        {{ mensajeReservaExito() }}
+      </div>
+
+      <div *ngIf="mensajeReservaError()" class="mensaje-error">
+        {{ mensajeReservaError() }}
+      </div>
+    </div>
+
+    <div *ngIf="mostrarFormulario()" class="form-reserva">
+      <h3>Reserva tu viaje</h3>
+
+      <form (ngSubmit)="reservar()">
+        <label>Número de personas</label>
+
+        <input
+          type="number"
+          name="numeroPersonas"
+          min="1"
+          [max]="v.plazas_disponibles"
+          [(ngModel)]="numeroPersonas"
+          (ngModelChange)="limitarPersonas(v.plazas_disponibles)"
+          (change)="actualizarAcompanantes()"
+          required
+        />
+
+        <div *ngFor="let acomp of acompanantes; let i = index">
+          <h4>Acompañante {{ i + 1 }}</h4>
+
+          <input
+            type="text"
+            name="nombre{{ i }}"
+            placeholder="Nombre"
+            [(ngModel)]="acompanantes[i].nombre"
+          />
+
+          <input
+            type="email"
+            name="email{{ i }}"
+            placeholder="Email"
+            [(ngModel)]="acompanantes[i].email"
+          />
+        </div>
+
+        <button type="submit" class="btn-reservar">Confirmar reserva</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="reviews-list">
+    <div *ngIf="estadisticas()">
+      <h4>⭐ {{ estadisticas().media }} - {{ estadisticas().total }} reseñas</h4>
+    </div>
+
+    <h3>Últimas reseñas</h3>
+
+    <div class="review-card" *ngFor="let r of resenas()">
+      <strong>{{ r.usuario.nombre }}</strong>
+
+      <div class="stars">
+        {{ '⭐'.repeat(r.puntuacion) }}
+      </div>
+
+      <p>{{ r.comentario }}</p>
+    </div>
+    <div class="ver-todas">
+      <a [routerLink]="['/resena', viaje().id]"> Ver todas las reseñas </a>
+    </div>
+  </div>
+</div>

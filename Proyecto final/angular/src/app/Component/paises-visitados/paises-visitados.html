@@ -1,0 +1,75 @@
+
+<div *ngIf="loading()" class="loading-overlay">
+  <p>Cargando países...</p>
+</div>
+
+<div class="panel">
+
+<h2>Mis países visitados</h2>
+
+<select [(ngModel)]="paisSeleccionado">
+  <option value="">Selecciona un país</option>
+
+  <option *ngFor="let p of paises" [value]="p">
+    {{ p }}
+  </option>
+</select>
+
+<button (click)="agregarPais()">Añadir</button>
+
+
+
+<div *ngIf="mensajeExito()" class="mensaje-exito">
+  {{ mensajeExito() }}
+</div>
+
+<div *ngIf="mensajeError()" class="mensaje-error">
+  {{ mensajeError() }}
+</div>
+
+<h3>
+  Países visitados:
+  {{ paisesVisitados().length }}
+</h3>
+
+<div class="tabla-container">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>País</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let p of paisesVisitados()">
+
+        <td>{{ p.pais }}</td>
+
+        <td>
+          <button
+            class="btn-eliminar"
+            (click)="eliminarPais(p.id)">
+            Eliminar
+          </button>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+<br>
+
+<h2>Mapa mundial</h2>
+
+<div class="mapa"
+     [innerHTML]="svgContent">
+</div>
+
+</div>

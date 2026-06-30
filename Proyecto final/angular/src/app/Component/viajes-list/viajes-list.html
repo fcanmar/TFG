@@ -1,0 +1,88 @@
+<div *ngIf="loading()" class="loading-overlay">
+  <p>Cargando viajes...</p>
+</div>
+
+<div class="hero">
+  <div class="overlay">
+    <h1>Descubre el Mundo con Nosotros</h1>
+    <p>Planifica tu próxima aventura y vive experiencias únicas</p>
+
+    <div class="filtro-box">
+      <!-- PAIS -->
+      <select [(ngModel)]="filtros.pais">
+        <option value="">Destino</option>
+        <option *ngFor="let pais of paises" [value]="pais">
+          {{ pais }}
+        </option>
+      </select>
+
+      <!-- FECHA -->
+      <input type="date" [(ngModel)]="filtros.fecha" />
+
+      <!-- PRECIO -->
+      <select [(ngModel)]="filtros.precio">
+        <option value="">Precio</option>
+        <option value="500-1000">500 - 1000€</option>
+        <option value="1000-1500">1000 - 1500€</option>
+        <option value="1500-3000">1500 - 3000€</option>
+      </select>
+
+      <button (click)="buscar()" [disabled]="!hayFiltrosActivos()">Buscar Viajes</button>
+      <button class="limpiar" (click)="limpiarFiltros()">Mostrar Todos</button>
+    </div>
+  </div>
+</div>
+
+<h2>Viajes disponibles</h2>
+
+<div *ngIf="mensajeInfo" class="info">
+  {{ mensajeInfo }}
+</div>
+
+<!-- Contenedor de las tarjetas -->
+<div class="card-container">
+  <div *ngFor="let viaje of viajes()">
+    <!-- Card individual -->
+    <div class="card">
+      <div class="card-header">
+        <h3>{{ viaje.titulo }}</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>País:</strong> {{ viaje.pais }}</p>
+        <p><strong>Precio:</strong> {{ viaje.precio }} €</p>
+        <p><strong>Fechas:</strong> {{ viaje.fecha_inicio }} - {{ viaje.fecha_fin }}</p>
+        <p><strong>Plazas disponibles:</strong> {{ viaje.plazas_disponibles }}</p>
+        <img [src]="'img/' + viaje.imagen" alt="{{ viaje.titulo }}" class="card-img" />
+      </div>
+      <div class="card-footer">
+        <button [routerLink]="['/detalle', viaje.id]">Ver más</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="ranking-title">Ranking destinos de la comunidad</h2>
+
+<div class="ranking-container">
+
+  <div
+    class="ranking-item"
+    *ngFor="let item of ranking(); let i = index">
+
+    <div class="ranking-posicion">
+      #{{ i + 1 }}
+    </div>
+
+    <div class="ranking-info">
+      <h3>{{ item.viaje.titulo }}</h3>
+
+      <p>
+        ⭐ {{ item.media | number:'1.1-1' }}
+        ·
+        {{ item.total_resenas }} reseñas
+      </p>
+    </div>
+
+  </div>
+
+</div>
